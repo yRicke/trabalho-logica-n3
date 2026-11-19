@@ -1,0 +1,9 @@
+* text=auto
+*.pl text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.cjs text eol=lf
+*.md text eol=lf
+web/vendor/* linguist-vendored
+web/base-prolog.js linguist-generated

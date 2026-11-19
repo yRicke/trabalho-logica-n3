@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Monte e valide configurações de PC com um catálogo didático e regras de compatibilidade em Prolog.">
+  <title>Encaixe — Montador de PC</title>
+  <link rel="stylesheet" href="web/estilos.css">
+  <script src="web/vendor/tau-prolog.js" defer></script>
+  <script src="web/base-prolog.js" defer></script>
+  <script src="web/prolog.js" defer></script>
+  <script src="web/interface.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="limite topo-conteudo">
+      <a class="marca" href="index.html"><span class="marca-icone" aria-hidden="true">E</span> Encaixe<span class="marca-ponto" aria-hidden="true">.</span></a>
+      <span class="disciplina">Lógica Aplicada à Computação <span>·</span> N3</span>
+    </div>
+  </header>
+
+  <main class="limite">
+    <section class="hero" aria-labelledby="titulo">
+      <img class="hero-foto" src="web/pc.webp" alt="" width="900" height="600">
+      <div class="hero-conteudo">
+        <p class="contexto">TEMA 5 <span></span> COMPATIBILIDADE DE HARDWARE</p>
+        <h1 id="titulo">Montador de PC</h1>
+        <p>Encontre peças que funcionam juntas dentro do seu orçamento ou verifique uma montagem que você já tem em mente.</p>
+      </div>
+    </section>
+
+    <div class="abas" role="tablist" aria-label="Modo de montagem">
+      <button id="aba-busca" type="button" role="tab" aria-selected="true" aria-controls="painel-busca">Buscar configurações</button>
+      <button id="aba-manual" type="button" role="tab" aria-selected="false" aria-controls="painel-manual" tabindex="-1">Verificar peças</button>
+    </div>
+
+    <noscript><p class="estado">Ative o JavaScript para rodar as consultas Prolog no navegador.</p></noscript>
+    <p id="erro-motor" class="estado estado-erro" role="alert" hidden></p>
+
+    <div id="painel-busca" class="painel-busca" role="tabpanel" aria-labelledby="aba-busca">
+      <form id="filtros" class="quadro">
+        <h2>Filtros da montagem</h2>
+        <fieldset disabled aria-label="Filtros da montagem">
+          <label for="orcamento">Orçamento máximo</label>
+          <div class="com-prefixo">
+            <span aria-hidden="true">R$</span>
+            <input id="orcamento" name="orcamento" type="number" inputmode="numeric" min="0" max="1000000" step="1" value="5000" required>
+          </div>
+
+          <div class="campos-duplos">
+            <div>
+              <label for="ram-min">RAM mínima</label>
+              <select id="ram-min" name="ramMin">
+                <option value="16">16 GB</option>
+                <option value="32">32 GB</option>
+                <option value="64">64 GB</option>
+              </select>
+            </div>
+            <div>
+              <label for="ssd-min">SSD mínimo</label>
+              <select id="ssd-min" name="ssdMin">
+                <option value="480">480 GB</option>
+                <option value="500">500 GB</option>
+                <option value="1000">1 TB</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="filtro-cpu">Processador</label>
+          <select id="filtro-cpu" name="cpu"><option value="">Qualquer processador</option></select>
+
+          <label for="filtro-gpu">Placa de vídeo</label>
+          <select id="filtro-gpu" name="gpu"><option value="">Qualquer placa de vídeo</option></select>
+
+          <button class="botao botao-primario" type="submit">Buscar montagens <span aria-hidden="true">→</span></button>
+        </fieldset>
+      </form>
+
+      <section class="resultados" aria-labelledby="titulo-resultados">
+        <h2 id="titulo-resultados" tabindex="-1">Configurações compatíveis</h2>
+        <p id="resumo-busca" class="resumo" role="status">Carregando o catálogo…</p>
+        <p id="estado-busca" class="estado" hidden></p>
+        <div id="lista-configuracoes" class="lista-configuracoes"></div>
+
+        <nav id="paginacao" class="paginacao" aria-label="Páginas de configurações" hidden>
+          <button id="pagina-anterior" class="botao botao-secundario" type="button">Anterior</button>
+          <span id="pagina-atual"></span>
+          <button id="proxima-pagina" class="botao botao-secundario" type="button">Próxima</button>
+        </nav>
+      </section>
+    </div>
+
+    <div id="painel-manual" class="painel-manual" role="tabpanel" aria-labelledby="aba-manual" hidden>
+      <form id="montagem-manual" class="quadro">
+        <div class="cabecalho-formulario">
+          <h2>Peças da montagem</h2>
+          <button id="exemplo" class="acao-textual" type="button" disabled>Exemplo com conflitos</button>
+        </div>
+        <fieldset disabled aria-label="Peças da montagem">
+          <div id="campos-montagem" class="campos-duplos"></div>
+          <button class="botao botao-primario" type="submit">Verificar compatibilidade <span aria-hidden="true">→</span></button>
+        </fieldset>
+      </form>
+
+      <section class="resultados" aria-labelledby="titulo-diagnostico">
+        <h2 id="titulo-diagnostico">Diagnóstico</h2>
+        <div id="diagnostico" class="estado" role="status">Selecione as sete peças para verificar a montagem.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="limite rodape">
+    <span>Catálogo didático com peças e preços simulados.</span>
+    <span>Motor lógico <strong>Tau Prolog</strong></span>
+  </footer>
+
+  <template id="modelo-configuracao">
+    <article class="configuracao">
+      <header class="configuracao-cabecalho">
+        <p class="preco-rotulo">Preço estimado</p>
+        <h3 class="preco"></h3>
+      </header>
+      <dl class="pecas"></dl>
+      <button class="botao botao-secundario" type="button">Verificar esta montagem <span aria-hidden="true">→</span></button>
+    </article>
+  </template>
+</body>
+</html>

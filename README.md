@@ -26,15 +26,15 @@ No prompt `?-`, digite uma consulta terminada em ponto. Pressione `;` quando qui
 swipl -q -s testes/montador_tests.pl -g run_tests -t halt
 ```
 
-## O mínimo para entender o código
+## Modelagem e regras em Prolog
 
 1. **Fatos.** `cpu(atlas_4600, am4, 65, 590).` registra o ID, socket, consumo e preço de um processador. `cpu/4` indica que o predicado `cpu` tem quatro argumentos. IDs e valores fixos como `am4` são átomos. Nomes iniciados com maiúscula, como `Socket`, são variáveis. `_` ignora um valor.
 2. **Unificação.** Ao consultar `cpu(atlas_4600, Socket, _, _)`, o Prolog consegue ligar `Socket` a `am4`. O vínculo pode ser usado na próxima condição. Em `conflito_cpu/3`, compartilhar `Socket` entre CPU e placa-mãe confirma que os dois sockets coincidem antes de testar a BIOS.
 3. **Regras e restrições.** `Cabeça :- Condição1, Condição2.` significa que a cabeça é verdadeira quando ambas as condições forem satisfeitas. `\=` testa se dois termos não podem ser unificados. `\+` tem sucesso quando o objetivo interno falha. Em `\+ conflito_cpu(Cpu, Placa, _)`, as peças já foram ligadas ao catálogo e `_` permite procurar qualquer motivo de conflito.
 4. **Recursão.** `caminho_bios/4` encerra quando a versão em que se encontra é a versão de destino. Caso contrário, consulta a próxima versão em `atualizacao_bios/3` e repete a busca a partir dela. `bios_atende/2` tenta ir da versão mínima até a instalada. Em uma cadeia como `100 → 120 → 140`, a lista de resposta registra cada etapa. O teste de versão crescente impede ciclos.
-5. **Backtracking.** `gerar_configuracao/5` escolhe peças da base e testa as restrições ao longo da montagem. Quando um teste falha ou quando você pede outra resposta, o Prolog retorna à última escolha que ainda tem alternativas. Na consulta 2 abaixo, somente a fonte fica livre, então o Prolog tenta as três opções cadastradas.
+5. **Backtracking.** `gerar_configuracao/5` escolhe peças da base e testa as restrições ao longo da montagem. Quando um teste falha ou outra resposta é solicitada, o Prolog retorna à última escolha que ainda tem alternativas. Na consulta 2, a fonte é a única peça livre e o Prolog tenta as três opções cadastradas.
 
-### Onde ler no projeto
+### Estrutura do projeto
 
 | Arquivo | O que contém |
 | --- | --- |

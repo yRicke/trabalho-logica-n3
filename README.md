@@ -114,17 +114,11 @@ gerar_configuracao(3429, 16, 480, _, _).
 
 Esperado `false.`. A montagem mais barata custa R$ 3.430.
 
-## Roteiro de defesa (cerca de 6 minutos)
+## Entrega e apresentação em vídeo
 
-| Tempo | Demonstração |
-| --- | --- |
-| 0:00–1:00 | Explique o problema e leia um fato `cpu/4`, identificando o significado de cada argumento. |
-| 1:00–2:30 | Busque no navegador por montagens com orçamento de R$ 3.680 e explique que o Prolog tenta peças alternativas. Mostre uma montagem encontrada. |
-| 2:30–3:30 | Carregue **Exemplo com conflitos**. Aponte o conflito de RAM como exemplo de `\=` e o de BIOS como exemplo de `\+`. |
-| 3:30–4:30 | Execute a consulta 3. Explique a regra de parada e acompanhe os passos `100 → 120 → 140`. |
-| 4:30–6:00 | Execute a consulta 2, use `;` para percorrer as fontes e refaça com orçamento `3679`. A última resposta some. Execute a consulta 7 para mostrar `false.`. |
+Anexe o código-fonte, a interface Web e este README juntos. Grave a demonstração, publique no YouTube com visibilidade **Não listado** e cole o link na entrega. Confira o prazo exibido na própria atividade.
 
-Para praticar o ajuste ao vivo, troque `ram_16d4` por `ram_16d5` na consulta 6 e preveja a nova lista antes de executar. O resultado esperado passa a ser `[bios, tamanho_gpu, potencia]` porque a placa `base_b650` usa DDR5.
+O [roteiro de gravação e entrega](ROTEIRO-VIDEO.md) indica quais trechos do código mostrar, como executar as sete consultas e o que conferir antes de enviar.
 
 <details>
 <summary>Ilustração da interface</summary>

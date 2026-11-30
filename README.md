@@ -113,18 +113,3 @@ gerar_configuracao(3429, 16, 480, _, _).
 ```
 
 Esperado `false.`. A montagem mais barata custa R$ 3.430.
-
-## Entrega e apresentação em vídeo
-
-Anexe o código-fonte, a interface Web e este README juntos. Grave a demonstração, publique no YouTube com visibilidade **Não listado** e cole o link na entrega. Confira o prazo exibido na própria atividade.
-
-O [roteiro de gravação e entrega](ROTEIRO-VIDEO.md) indica quais trechos do código mostrar, como executar as sete consultas e o que conferir antes de enviar.
-
-<details>
-<summary>Ilustração da interface</summary>
-
-Imagem criada com o ImageGen e salva em [`web/pc.webp`](web/pc.webp).
-
-> Wide landscape 3:2 product photograph for the right half of a clean Brazilian PC compatibility dashboard header. Centered premium black mid-tower desktop PC case, 3/4 view, genuine tempered glass window clearly showing a motherboard, horizontally mounted graphics card, two tidy blue-led fans on the front panel and small blue-lit CPU cooler. Keep the complete PC silhouette inside the central 70 percent of canvas height, generous space around the case. Deep midnight navy seamless studio background and floor, exact overall color range #08152c to #102742, controlled electric blue accent lighting and a subtle floor reflection, physical materials, commercial hardware catalog quality, no people, no brand marks, no text or captions, no icons, no watermark, no typography.
-
-</details>
